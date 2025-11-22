@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-gray-200 dark:border-slate-700;
+  }
+  
+  body {
+    @apply bg-gradient-to-br from-slate-50 to-slate-100 font-sans antialiased text-gray-900;
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  
+  /* Dark theme */
+  .dark body {
+    @apply bg-gradient-to-br from-slate-900 to-slate-800 text-slate-100;
+  }
+  
+  /* Dark theme для текста */
+  .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+    @apply text-slate-100;
+  }
+  
+  .dark p, .dark span, .dark div {
+    @apply text-slate-200;
+  }
+  
+  /* Dark theme для компонентов */
+  .dark .glass-effect {
+    @apply bg-slate-800/80 border-slate-700 text-slate-100;
+  }
+  
+  .dark .card-hover {
+    @apply bg-slate-800/50 border-slate-700;
+  }
+  
+  .dark .btn-primary {
+    @apply bg-blue-500 hover:bg-blue-600;
+  }
+  
+  .dark .btn-secondary {
+    @apply bg-slate-700 hover:bg-slate-600 text-slate-100 border-slate-600;
+  }
+  
+  /* Dark theme для карточек и контейнеров */
+  .dark .bg-white {
+    @apply bg-slate-800;
+  }
+  
+  .dark .bg-gray-50, .dark .bg-slate-50 {
+    @apply bg-slate-800;
+  }
+  
+  .dark .bg-gray-100 {
+    @apply bg-slate-700;
+  }
+  
+  .dark .text-gray-900 {
+    @apply text-slate-100;
+  }
+  
+  .dark .text-gray-800 {
+    @apply text-slate-200;
+  }
+  
+  .dark .text-gray-700 {
+    @apply text-slate-300;
+  }
+  
+  .dark .text-gray-600 {
+    @apply text-slate-400;
+  }
+  
+  .dark .text-gray-500 {
+    @apply text-slate-500;
+  }
+  
+  .dark .border-gray-200 {
+    @apply border-slate-700;
+  }
+  
+  .dark .border-gray-300 {
+    @apply border-slate-600;
+  }
+  
+  /* Ocean theme */
+  .theme-ocean body {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    color: #0c4a6e;
+  }
+  
+  .theme-ocean .glass-effect {
+    @apply bg-blue-50/80 border-blue-200;
+  }
+  
+  /* Sunset theme */
+  .theme-sunset body {
+    background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+    color: #9a3412;
+  }
+  
+  .theme-sunset .glass-effect {
+    @apply bg-orange-50/80 border-orange-200;
+  }
+}
+
+@layer components {
+  .glass-effect {
+    @apply bg-white backdrop-blur-sm border border-gray-200;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+  }
+  
+  .btn-primary {
+    @apply bg-blue-600 hover:bg-blue-700 text-white font-medium px-4 py-2 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+  }
+  
+  .btn-secondary {
+    @apply bg-white hover:bg-gray-50 text-gray-700 font-medium px-4 py-2 rounded-lg border border-gray-200 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+  }
+}
